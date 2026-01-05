@@ -1,0 +1,73 @@
+{% extends 'posters/base.html' %}
+{% block title %}Login{% endblock %}
+{% load widget_tweaks %}
+
+
+{% block content %}
+
+<div class="d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="card text-dark shadow-lg" style="width: 380px; border-radius: 12px;">
+        
+        <div class="card-body">
+            <h3 class="text-center mb-4">Login</h3>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="mb-3 position-relative">
+                    <label class="form-label">Username</label>
+                    {{ form.username|add_class:"form-control" }}
+                </div>
+
+                <div class="mb-3 position-relative">
+                    <label class="form-label">Password</label>
+
+                    <div class="position-relative">
+                        {{ form.password|add_class:"form-control pe-5" }}
+
+                        <!-- Eye Icon -->
+                        <span id="togglePassword"
+                            class="position-absolute top-50 translate-middle-y"
+                            style="right: 12px; cursor: pointer;">
+                            <i class="bi bi-eye-slash fs-5" id="eyeIcon"></i>
+                        </span>
+                    </div>
+                </div>
+
+
+                <button type="submit" class="btn btn-primary w-100 mt-2">
+                    Login
+                </button>
+            </form>
+
+            <p class="text-center mt-3 mb-0">
+                New user?
+                <a href="{% url 'posters:register' %}">Register here</a>
+            </p>
+        </div>
+
+    </div>
+</div>
+
+<!-- Password toggle script -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const passwordField = document.getElementById("login_password");
+    const togglePassword = document.getElementById("togglePassword");
+    const eyeIcon = document.getElementById("eyeIcon");
+
+    togglePassword.addEventListener("click", function () {
+        if (passwordField.type === "password") {
+            passwordField.type = "text";
+            eyeIcon.classList.remove("bi-eye-slash");
+            eyeIcon.classList.add("bi-eye");
+        } else {
+            passwordField.type = "password";
+            eyeIcon.classList.remove("bi-eye");
+            eyeIcon.classList.add("bi-eye-slash");
+        }
+    });
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'posters/base.html' %}
+{% load widget_tweaks %}
+{% load static %}
+
+{% block title %}Add Product{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'posters/css/forms.css' %}">
+
+<div class="d-flex justify-content-center align-items-center" style="min-height: 85vh;">
+  <div class="card shadow-lg text-dark" style="width: 480px; border-radius: 14px;">
+    <div class="card-body">
+      <h3 class="text-center mb-4">Add Product</h3>
+
+      <form method="post">
+        {% csrf_token %}
+
+        <div class="mb-3">
+          <label class="form-label">Product Type</label>
+          {{ form.name|add_class:"form-control" }}
+          {% for error in form.name.errors %}
+            <small class="text-danger">{{ error }}</small>
+          {% endfor %}
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 mt-2">
+          Save
+        </button>
+      </form>
+
+      <a href="{% url 'posters:poster_list' %}"
+         class="btn btn-secondary w-100 mt-3">
+        Back
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

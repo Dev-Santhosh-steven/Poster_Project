@@ -1,0 +1,66 @@
+{% extends 'posters/base.html' %}
+{% load static %}
+{% load widget_tweaks %}
+{% block title %}Upload CSV{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'posters/css/forms.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 85vh;">
+    <div class="elite-card" style="width: 480px;">
+
+        <div class="card-body">
+            <h3 class="text-center mb-4">Upload CSV</h3>
+
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">CSV File</label>
+                    {{ form.csv_file|add_class:"form-control" }}
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Choose Footer Background Color</label>
+                    <div style="margin-top: 8px;">
+                        <input type="color"
+                               name="footer_color"
+                               class="form-control"
+                               value="#000000">
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Choose Footer Font Color</label>
+                    <div style="margin-top: 8px;">
+                        <input type="color"
+                               name="font_color"
+                               class="form-control"
+                               value="#E1341E">
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Custom Caption</label>
+                    <textarea name="caption_text"
+                              rows="3"
+                              class="form-control"
+                              placeholder="Enter a unique caption for this poster..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 mt-2">
+                    Upload
+                </button>
+            </form>
+
+            <a href="{% url 'posters:poster_list' %}"
+               class="btn btn-secondary w-100 mt-3">
+                Back to List
+            </a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

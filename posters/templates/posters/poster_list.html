@@ -1,0 +1,40 @@
+{% extends 'posters/base.html' %}
+{% load static %}
+
+{% block title %}Home{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'posters/css/poster_list.css' %}">
+<script defer src="{% static 'posters/js/poster_list.js' %}"></script>
+{% endblock %}
+
+{% block content %}
+
+<div class="home-wrapper">
+
+    <div class="search-wrapper">
+        <input type="text" id="searchBox" placeholder="Search posters...">
+        <span class="search-icon">🔍</span>
+    </div>
+
+    <div class="poster-gallery">
+        {% for poster in posters %}
+            {% if poster.image %}
+            <a href="{% url 'posters:poster_detail' poster.pk %}"
+            class="poster-tile"
+            data-title="{{ poster.title|lower }}">
+                <img src="{{ poster.image.url }}" alt="{{ poster.title }}">
+            </a>
+            {% endif %}
+        {% empty %}
+            <p class="empty-msg">No posters found.</p>
+        {% endfor %}
+    </div>
+
+
+</div>
+
+{% endblock %}
+
+
+

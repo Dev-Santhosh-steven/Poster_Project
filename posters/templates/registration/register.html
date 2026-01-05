@@ -1,0 +1,95 @@
+{% extends 'posters/base.html' %}
+{% block title %}Register{% endblock %}
+{% load widget_tweaks %}
+
+{% block content %}
+
+<div class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="card text-dark shadow-lg" style="width: 420px; border-radius: 12px;">
+        <div class="card-body">
+            <h3 class="text-center mb-4">Create Account</h3>
+
+            <form method="post" novalidate>
+                {% csrf_token %}
+
+                <!-- Username -->
+                <div class="mb-3">
+                    <label class="form-label">Username</label>
+                    {{ form.username|add_class:"form-control" }}
+
+                    {% for error in form.username.errors %}
+                        <small class="text-danger">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <!-- Password -->
+                <div class="mb-3 position-relative">
+                    <label class="form-label">Password</label>
+
+                    <div class="position-relative">
+                        {{ form.password|add_class:"form-control pe-5" }}
+
+                        <span id="togglePass1"
+                              class="position-absolute top-50 translate-middle-y"
+                              style="right:12px; cursor:pointer;">
+                            <i class="bi bi-eye-slash" id="eye1"></i>
+                        </span>
+                    </div>
+
+                    {% for error in form.password.errors %}
+                        <small class="text-danger">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="mb-3 position-relative">
+                    <label class="form-label">Confirm Password</label>
+
+                    <div class="position-relative">
+                        {{ form.confirm_password|add_class:"form-control pe-5" }}
+
+                        <span id="togglePass2"
+                              class="position-absolute top-50 translate-middle-y"
+                              style="right:12px; cursor:pointer;">
+                            <i class="bi bi-eye-slash" id="eye2"></i>
+                        </span>
+                    </div>
+
+                    {% for error in form.confirm_password.errors %}
+                        <small class="text-danger">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 mt-2">
+                    Register
+                </button>
+            </form>
+
+            <p class="text-center mt-3 mb-0">
+                Already have an account?
+                <a href="{% url 'login' %}">Login</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Eye toggle script -->
+<script>
+document.getElementById("togglePass1").onclick = function () {
+    let input = document.getElementById("id_password");
+    let icon = document.getElementById("eye1");
+    input.type = (input.type === "password") ? "text" : "password";
+    icon.classList.toggle("bi-eye");
+    icon.classList.toggle("bi-eye-slash");
+};
+
+document.getElementById("togglePass2").onclick = function () {
+    let input = document.getElementById("id_confirm_password");
+    let icon = document.getElementById("eye2");
+    input.type = (input.type === "password") ? "text" : "password";
+    icon.classList.toggle("bi-eye");
+    icon.classList.toggle("bi-eye-slash");
+};
+</script>
+
+{% endblock %}
