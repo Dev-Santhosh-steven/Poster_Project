@@ -1,9 +1,11 @@
+import os
+
 from twilio.rest import Client
 
 def send_whatsapp_message(to_number, message, media_url=None):
-    account_sid = "YOUR_TWILIO_ACCOUNT_SID"
-    auth_token = "YOUR_TWILIO_AUTH_TOKEN"
-    from_whatsapp_number = "whatsapp:+14155238886"  # Twilio sandbox number
+    account_sid = os.environ.get("TWILIO_ACCOUNT_SID", "")
+    auth_token = os.environ.get("TWILIO_AUTH_TOKEN", "")
+    from_whatsapp_number = os.environ.get("TWILIO_WHATSAPP_FROM", "whatsapp:+14155238886")  # e.g. whatsapp:+14155238886 (Twilio sandbox)
 
     client = Client(account_sid, auth_token)
 
